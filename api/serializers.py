@@ -1,3 +1,4 @@
+from django.conf import settings
 from rest_framework import serializers
 from .models import ContactMessage
 
@@ -27,3 +28,13 @@ class TextSubmissionSerializer(serializers.Serializer):
         allow_blank=False,
         trim_whitespace=True,
     )
+
+
+class FileUploadSerializer(serializers.Serializer):
+    file = serializers.FileField(max_length=255)
+
+    def validate_file(self, value):
+        if value.size > settings.MAX_UPLOAD_SIZE:
+            limit_mb = settings.MAX_UPLOAD_SIZE // (1024 * 1024)
+            raise serializers.ValidationError(f"Файл больше {limit_mb} МБ.")
+        return value
