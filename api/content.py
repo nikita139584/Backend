@@ -5,6 +5,7 @@ SITE_CONTENT = {
     "nav": [
         {"label": "Услуги", "href": "#services"},
         {"label": "О нас", "href": "#about"},
+        {"label": "Отправить текст", "href": "#text-storage"},
         {"label": "Контакт", "href": "#contact"},
     ],
     "hero": {

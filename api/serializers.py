@@ -19,3 +19,11 @@ class ContactMessageSerializer(serializers.ModelSerializer):
         if len(value) < 10:
             raise serializers.ValidationError("Сообщение должно содержать минимум 10 символов.")
         return value
+
+
+class TextSubmissionSerializer(serializers.Serializer):
+    text = serializers.CharField(
+        max_length=10000,
+        allow_blank=False,
+        trim_whitespace=True,
+    )
